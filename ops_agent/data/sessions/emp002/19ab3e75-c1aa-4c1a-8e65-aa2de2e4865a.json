@@ -1,0 +1,42 @@
+{
+  "session_id": "19ab3e75-c1aa-4c1a-8e65-aa2de2e4865a",
+  "user_id": "emp002",
+  "user_name": "李四",
+  "intent": "access_control",
+  "status": "completed",
+  "created_at": "2026-04-07T21:43:53.397785",
+  "updated_at": "2026-04-07T21:44:42.850338",
+  "messages": [
+    {
+      "role": "human",
+      "content": "门禁申请",
+      "timestamp": "2026-04-07T21:43:53.398789"
+    },
+    {
+      "role": "assistant",
+      "content": "好的，我来帮您处理门禁权限问题。\n请描述一下您遇到的具体情况，比如哪里的门禁、出现了什么问题？",
+      "timestamp": "2026-04-07T21:43:53.398789"
+    },
+    {
+      "role": "human",
+      "content": "我在 3 楼研发区刷卡没反应",
+      "timestamp": "2026-04-07T21:44:19.995691"
+    },
+    {
+      "role": "tool",
+      "content": "工单 ACC-7405E3B2 已提交给门禁系统管理员。请留意飞书消息，管理员会通过飞书推送处理结果。",
+      "timestamp": "2026-04-07T21:44:19.995691",
+      "tool_name": "create_access_control_ticket",
+      "tool_result": "ticket_id=ACC-7405E3B2"
+    },
+    {
+      "role": "assistant",
+      "content": "您的门禁问题工单已成功生成，工单号是 **ACC-7405E3B2**。我已经第一时间通知了门禁系统管理员去处理啦。麻烦您留意一下飞书的消息推送，处理结果会随时同步给您哦！",
+      "timestamp": "2026-04-07T21:44:42.850338"
+    }
+  ],
+  "collected_fields": {
+    "problem_description": "我在 3 楼研发区刷卡没反应"
+  },
+  "ticket_id": "ACC-7405E3B2"
+}

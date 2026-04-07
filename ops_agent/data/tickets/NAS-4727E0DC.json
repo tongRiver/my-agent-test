@@ -1,0 +1,21 @@
+{
+  "ticket_id": "NAS-4727E0DC",
+  "ticket_type": "nas_permission",
+  "status": "pending",
+  "created_at": "2026-04-07T21:28:43.615760",
+  "updated_at": "2026-04-07T21:28:43.615760",
+  "submitter": {
+    "user_id": "emp001",
+    "user_name": "张三"
+  },
+  "assignee": {
+    "role": "网盘管理员",
+    "contact": "nas-admin@company.com"
+  },
+  "details": {
+    "nas_ip": "192.168.10.5",
+    "nas_directory": "研发部/视觉组/后端开发/Filpper项目/v1.1.0"
+  },
+  "resolution": null,
+  "feishu_notification_sent": true
+}

@@ -1,0 +1,21 @@
+{
+  "ticket_id": "NAS-90152DB0",
+  "ticket_type": "nas_permission",
+  "status": "pending",
+  "created_at": "2026-04-07T21:44:46.736387",
+  "updated_at": "2026-04-07T21:44:46.736387",
+  "submitter": {
+    "user_id": "emp003",
+    "user_name": "王五"
+  },
+  "assignee": {
+    "role": "网盘管理员",
+    "contact": "nas-admin@company.com"
+  },
+  "details": {
+    "nas_ip": "10.0.0.8",
+    "nas_directory": "财务部/报表"
+  },
+  "resolution": null,
+  "feishu_notification_sent": true
+}

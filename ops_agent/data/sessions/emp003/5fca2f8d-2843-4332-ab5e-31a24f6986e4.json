@@ -1,0 +1,53 @@
+{
+  "session_id": "5fca2f8d-2843-4332-ab5e-31a24f6986e4",
+  "user_id": "emp003",
+  "user_name": "王五",
+  "intent": "nas_permission",
+  "status": "completed",
+  "created_at": "2026-04-07T21:43:53.397785",
+  "updated_at": "2026-04-07T21:45:01.883312",
+  "messages": [
+    {
+      "role": "human",
+      "content": "帮我开通共享盘",
+      "timestamp": "2026-04-07T21:43:53.398789"
+    },
+    {
+      "role": "assistant",
+      "content": "好的，我来帮您处理网盘权限申请。\n请问您需要开通哪个 IP 地址的网盘权限？（如 192.168.1.10）",
+      "timestamp": "2026-04-07T21:43:53.398789"
+    },
+    {
+      "role": "human",
+      "content": "IP 是 10.0.0.8",
+      "timestamp": "2026-04-07T21:44:28.102430"
+    },
+    {
+      "role": "assistant",
+      "content": "好的，已确认 IP 地址是 10.0.0.8。\n\n请问您需要开通权限的具体目录路径是什么呢？（格式如：开发部/开发一组）",
+      "timestamp": "2026-04-07T21:44:28.102430"
+    },
+    {
+      "role": "human",
+      "content": "目录是 财务部/报表",
+      "timestamp": "2026-04-07T21:44:46.737401"
+    },
+    {
+      "role": "tool",
+      "content": "工单 NAS-90152DB0 已提交给网盘管理员。请留意飞书消息，管理员会通过飞书推送您的账号和密码。",
+      "timestamp": "2026-04-07T21:44:46.737401",
+      "tool_name": "create_nas_permission_ticket",
+      "tool_result": "ticket_id=NAS-90152DB0"
+    },
+    {
+      "role": "assistant",
+      "content": "没问题，你的网盘权限申请已经提交成功啦！✌️\n\n你的工单号是：**NAS-90152DB0**\n\n已经第一时间通知网盘管理员去处理了。后续请多留意一下飞书的消息推送，账号和密码会通过那里发给你哦。",
+      "timestamp": "2026-04-07T21:45:01.883312"
+    }
+  ],
+  "collected_fields": {
+    "nas_ip": "10.0.0.8",
+    "nas_directory": "财务部/报表"
+  },
+  "ticket_id": "NAS-90152DB0"
+}

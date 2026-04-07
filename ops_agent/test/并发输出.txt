@@ -1,0 +1,76 @@
+============================================================
+并发场景：3个用户同时咨询客服
+============================================================
+[2026-04-07 21:43:53] [INFO] [UserThread-1] >>> 开始会话 user=张三 (emp001)
+[2026-04-07 21:43:53] [INFO] [UserThread-1] # 提供IP
+[2026-04-07 21:43:53] [DEBUG] [UserThread-1][张三] 我要申请网盘权限，IP 是这个 192.168.10.5
+[2026-04-07 21:43:53] [INFO] [UserThread-2] >>> 开始会话 user=李四 (emp002)
+[2026-04-07 21:43:53] [INFO] [UserThread-2] # 触发意图[2026-04-07 21:43:53] [INFO] [UserThread-3] >>> 开始会话 user=王五 (emp003)
+[2026-04-07 21:43:53] [INFO] [UserThread-3] # 信息不足
+
+[2026-04-07 21:43:53] [DEBUG] [UserThread-3][王五] 帮我开通共享盘
+[2026-04-07 21:43:53] [DEBUG] [UserThread-2][李四] 门禁申请
+[2026-04-07 21:43:53] [DEBUG] [UserThread-3][Agent] 好的，我来帮您处理网盘权限申请。
+请问您需要开通哪个 IP 地址的网盘权限？（如 192.168.1.10）
+[2026-04-07 21:43:53] [DEBUG] [UserThread-2][Agent] 好的，我来帮您处理门禁权限问题。
+请描述一下您遇到的具体情况，比如哪里的门禁、出现了什么问题？
+[2026-04-07 21:43:53] [DEBUG] [UserThread-1][Agent] 好的，我来帮您处理网盘权限申请。
+请问您需要开通哪个 IP 地址的网盘权限？（如 192.168.1.10）
+[2026-04-07 21:43:54] [INFO] [UserThread-2] # 描述问题[2026-04-07 21:43:54] [INFO] [UserThread-1] # 提供目录 → 提交[2026-04-07 21:43:54] [INFO] [UserThread-3] # 补充IP
+[2026-04-07 21:43:54] [DEBUG] [UserThread-3][王五] IP 是 10.0.0.8
+
+[2026-04-07 21:43:54] [DEBUG] [UserThread-2][李四] 我在 3 楼研发区刷卡没反应
+
+[2026-04-07 21:43:54] [DEBUG] [UserThread-1][张三] 目录是 研发部/视觉组/后端开发/Filpper项目/v1.1.0
+
+[飞书推送] ➜ 收件人：网盘管理员
+  工单号：NAS-DA25964F
+  内容：用户 张三（emp001）申请网盘权限：
+  IP 地址：192.168.10.5
+  目录：研发部/视觉组/后端开发/Filpper项目/v1.1.0
+  工单已保存至：E:\yan\agent\zm-agent-code\zm-agent-session-test\ops_agent\data\tickets\NAS-DA25964F.json
+  时间：2026-04-07T21:44:18.923852
+
+
+[飞书推送] ➜ 收件人：门禁系统管理员
+  工单号：ACC-7405E3B2
+  内容：用户 李四（emp002）提交门禁问题工单：
+  问题描述：我在 3 楼研发区刷卡没反应
+  工单已保存至：E:\yan\agent\zm-agent-code\zm-agent-session-test\ops_agent\data\tickets\ACC-7405E3B2.json
+  时间：2026-04-07T21:44:19.995691
+
+[2026-04-07 21:44:28] [DEBUG] [UserThread-3][Agent] 好的，已确认 IP 地址是 10.0.0.8。
+
+请问您需要开通权限的具体目录路径是什么呢？（格式如：开发部/开发一组）
+[2026-04-07 21:44:29] [INFO] [UserThread-3] # 补充目录 → 提交
+[2026-04-07 21:44:29] [DEBUG] [UserThread-3][王五] 目录是 财务部/报表
+[2026-04-07 21:44:38] [DEBUG] [UserThread-1][Agent] 搞定啦！您的网盘权限申请已经成功提交，本次的工单号是：**NAS-DA25964F**。
+
+我们已经通知网盘管理员加急处理了，接下来麻烦您留意一下飞书的消息推送，您的网盘账号和密码稍后会直接发给您哦。有其他问题随时找我！
+[2026-04-07 21:44:39] [WARNING] [UserThread-1] [Session 状态] {'session_id': 'b474d227-7bf4-4f54-8e85-7eb5337868ae', 'intent': 'nas_permission', 'status': 'completed', 'collected_fields': {'nas_ip': '192.168.10.5', 'nas_directory': '研发部/视觉组/后端开发/Filpper项目/v1.1.0'}, 'ticket_id': 'NAS-DA25964F', 'message_count': 5}
+[2026-04-07 21:44:39] [INFO] [UserThread-1] <<< 结束会话 user=张三
+[2026-04-07 21:44:42] [DEBUG] [UserThread-2][Agent] 您的门禁问题工单已成功生成，工单号是 **ACC-7405E3B2**。我已经第一时间通知了门禁系统管理员去处理啦。麻烦您留意一下飞书的消息推送，处理结果会随时同步给您哦！
+[2026-04-07 21:44:43] [WARNING] [UserThread-2] [Session 状态] {'session_id': '19ab3e75-c1aa-4c1a-8e65-aa2de2e4865a', 'intent': 'access_control', 'status': 'completed', 'collected_fields': {'problem_description': '我在 3 楼研发区刷卡没反应'}, 'ticket_id': 'ACC-7405E3B2', 'message_count': 5}
+[2026-04-07 21:44:43] [INFO] [UserThread-2] <<< 结束会话 user=李四
+
+[飞书推送] ➜ 收件人：网盘管理员
+  工单号：NAS-90152DB0
+  内容：用户 王五（emp003）申请网盘权限：
+  IP 地址：10.0.0.8
+  目录：财务部/报表
+  工单已保存至：E:\yan\agent\zm-agent-code\zm-agent-session-test\ops_agent\data\tickets\NAS-90152DB0.json
+  时间：2026-04-07T21:44:46.737401
+
+[2026-04-07 21:45:01] [DEBUG] [UserThread-3][Agent] 没问题，你的网盘权限申请已经提交成功啦！✌️
+
+你的工单号是：**NAS-90152DB0**
+
+已经第一时间通知网盘管理员去处理了。后续请多留意一下飞书的消息推送，账号和密码会通过那里发给你哦。
+[2026-04-07 21:45:02] [WARNING] [UserThread-3] [Session 状态] {'session_id': '5fca2f8d-2843-4332-ab5e-31a24f6986e4', 'intent': 'nas_permission', 'status': 'completed', 'collected_fields': {'nas_ip': '10.0.0.8', 'nas_directory': '财务部/报表'}, 'ticket_id': 'NAS-90152DB0', 'message_count': 7}
+[2026-04-07 21:45:02] [INFO] [UserThread-3] <<< 结束会话 user=王五
+
+============================================================
+所有并发会话结束
+============================================================
+
+进程已结束，退出代码为 0
