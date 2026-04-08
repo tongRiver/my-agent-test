@@ -1,0 +1,20 @@
+{
+  "ticket_id": "ACC-DB12534C",
+  "ticket_type": "access_control",
+  "status": "pending",
+  "created_at": "2026-04-08T21:25:16.932506",
+  "updated_at": "2026-04-08T21:25:16.932506",
+  "submitter": {
+    "user_id": "emp006",
+    "user_name": "赵六"
+  },
+  "assignee": {
+    "role": "门禁系统管理员",
+    "contact": "access-admin@company.com"
+  },
+  "details": {
+    "problem_description": "3楼东侧闸机刷卡无反应，今天刚出现的"
+  },
+  "resolution": null,
+  "feishu_notification_sent": true
+}

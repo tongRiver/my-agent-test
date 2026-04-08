@@ -1,0 +1,48 @@
+{
+  "session_id": "4162fd19-c610-4d81-9424-fe5bec042d29",
+  "user_id": "emp003",
+  "user_name": "王五",
+  "intent": "device_request",
+  "status": "completed",
+  "created_at": "2026-04-08T21:25:46.788657",
+  "updated_at": "2026-04-08T21:28:51.081010",
+  "messages": [
+    {
+      "role": "human",
+      "content": "我想申请一台额外的显示器",
+      "timestamp": "2026-04-08T21:27:45.285984"
+    },
+    {
+      "role": "assistant",
+      "content": "好的，我来帮您提交设备申请。请问您需要申请什么类型的设备，申请原因是什么？",
+      "timestamp": "2026-04-08T21:27:45.285984"
+    },
+    {
+      "role": "human",
+      "content": "主要是做双屏开发用，型号不限，27寸及以上即可",
+      "timestamp": "2026-04-08T21:28:51.081010"
+    },
+    {
+      "role": "tool",
+      "content": "工单 OPS-9319C104 已提交给运维负责人。请留意飞书消息推送处理结果。",
+      "timestamp": "2026-04-08T21:28:51.081010",
+      "tool_name": "create_generic_ticket",
+      "tool_result": "ticket_id=OPS-9319C104"
+    },
+    {
+      "role": "assistant",
+      "content": "您好，您的工单号是 OPS-9319C104，已通知显示器/电脑申请相关负责人处理。请留意飞书消息反馈，谢谢！",
+      "timestamp": "2026-04-08T21:28:51.081010"
+    }
+  ],
+  "collected_fields": {
+    "problem_description": "我想申请一台额外的显示器，主要是做双屏开发用，型号不限，27寸及以上即可"
+  },
+  "ticket_id": "OPS-9319C104",
+  "intent_phase_messages": [
+    {
+      "role": "user",
+      "content": "我想申请一台额外的显示器"
+    }
+  ]
+}

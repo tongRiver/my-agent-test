@@ -1,0 +1,146 @@
+# intents.yml
+# ============================================================
+# 意图路由配置文件
+#
+# 结构说明：
+#   每条意图定义包含：
+#     id          : 意图唯一标识（snake_case），在代码中用于路由
+#     display_name: 面向用户的展示名称
+#     category    : 大类，决定使用哪种 Handler 基类
+#                   ticket       - 收集信息 + 开工单
+#                   kb           - 知识库问答（RAG）
+#                   hybrid       - 收集+工单+知识库混合
+#                   escalation   - 人工转接
+#     handler     : Handler 实现类的完整模块路径（用于动态加载）
+#     description : 意图简短描述，供 LLM 意图识别 prompt 使用
+#     examples    : 用户可能说的话示例（供 LLM few-shot）
+#     greeting    : 识别到该意图后对用户说的第一句话
+#     enabled     : true/false，false 时该意图会被忽略
+# ============================================================
+
+intents:
+
+  # ── 收集+工单类 ────────────────────────────────────────────────────────────
+
+  - id: nas_permission
+    display_name: 网盘权限开通
+    category: ticket
+    handler: ops_agent_v2.handlers.nas_handler.NasPermissionHandler
+    description: 用户需要申请或开通网盘（NAS/共享盘/文件服务器）的访问权限
+    examples:
+      - 我要申请网盘权限
+      - 帮我开通共享盘
+      - 我需要访问 NAS
+      - 申请文件服务器目录权限
+    greeting: 好的，我来帮您处理网盘权限申请。请问您需要开通哪个 IP 地址的网盘权限？（如 192.168.1.10）
+    enabled: true
+
+  - id: access_control
+    display_name: 门禁问题
+    category: ticket
+    handler: ops_agent_v2.handlers.access_handler.AccessControlHandler
+    description: 用户遇到门禁无法通过、刷卡失败、门禁权限不足等问题
+    examples:
+      - 门禁进不去
+      - 刷卡没有反应
+      - 我的门禁权限好像有问题
+      - 闸机刷不了
+    greeting: 好的，我来帮您处理门禁问题。请描述一下您遇到的具体情况，比如哪个区域的门禁、出现了什么现象？
+    enabled: true
+
+  - id: device_request
+    display_name: 显示器/电脑申请
+    category: ticket
+    handler: ops_agent_v2.handlers.stub_handler.StubTicketHandler
+    description: 用户需要申请或更换显示器、电脑、笔记本等硬件设备
+    examples:
+      - 我要申请一台显示器
+      - 我的电脑坏了需要换新的
+      - 申请笔记本
+      - 需要额外配置一台显示器
+    greeting: 好的，我来帮您提交设备申请。请问您需要申请什么类型的设备，申请原因是什么？
+    enabled: true
+
+  - id: printer_account
+    display_name: 打印机账号问题
+    category: ticket
+    handler: ops_agent_v2.handlers.stub_handler.StubTicketHandler
+    description: 用户遇到打印机账号无法登录、没有打印权限、打印机账号需要重置等问题
+    examples:
+      - 打印机登录不了
+      - 我的打印账号有问题
+      - 打印机账号忘记了
+      - 没有打印权限
+    greeting: 好的，我来帮您处理打印机账号问题。请描述一下您遇到的具体情况？
+    enabled: true
+
+  # ── 知识库问答类 ──────────────────────────────────────────────────────────
+
+  - id: network_optimization
+    display_name: 网络优化
+    category: kb
+    handler: ops_agent_v2.handlers.stub_handler.StubKBHandler
+    description: 用户询问网络速度慢、网络优化、WiFi 信号弱等网络性能问题的解决方案
+    examples:
+      - 网络太慢了怎么优化
+      - WiFi 信号不好怎么办
+      - 有没有提升网速的方法
+      - 网络优化文档
+    greeting: 好的，我来为您查询网络优化相关的操作文档。请问您遇到的具体网络问题是什么？
+    enabled: true
+
+  - id: system_optimization
+    display_name: 系统优化
+    category: kb
+    handler: ops_agent_v2.handlers.stub_handler.StubKBHandler
+    description: 用户询问电脑卡顿、系统优化、开机启动项等系统性能问题的解决方案
+    examples:
+      - 电脑太卡了怎么优化
+      - 系统启动很慢
+      - 怎么清理系统垃圾
+      - 系统优化文档
+    greeting: 好的，我来为您查询系统优化相关的操作文档。请描述一下您遇到的系统问题？
+    enabled: true
+
+  # ── 混合类（收集+工单+知识库）───────────────────────────────────────────────
+
+  - id: bsod_issue
+    display_name: 蓝屏等系统问题
+    category: hybrid
+    handler: ops_agent_v2.handlers.stub_handler.StubHybridHandler
+    description: 用户遇到蓝屏、系统崩溃、系统报错等严重系统故障
+    examples:
+      - 电脑蓝屏了
+      - 系统崩溃了
+      - 出现了蓝屏死机
+      - Windows 报错无法启动
+    greeting: 抱歉听到您遇到了系统问题。我会为您查询相关解决方案，同时帮您提交工单给运维团队。请描述一下具体出现了什么问题？
+    enabled: true
+
+  - id: network_issue
+    display_name: 网络问题
+    category: hybrid
+    handler: ops_agent_v2.handlers.stub_handler.StubHybridHandler
+    description: 用户遇到网络断连、无法上网、特定应用无法联网等网络故障
+    examples:
+      - 网断了
+      - 上不了网
+      - 网络连接失败
+      - 我的网络有问题
+    greeting: 好的，我来帮您处理网络问题。我会为您查询解决方案，也会同步提交工单。请问您遇到的具体网络问题是什么？
+    enabled: true
+
+  # ── 人工转接 ────────────────────────────────────────────────────────────────
+
+  - id: escalation
+    display_name: 人工转接
+    category: escalation
+    handler: ops_agent_v2.handlers.stub_handler.StubEscalationHandler
+    description: 用户问题非常紧急，或涉及领导、重要会议、大型活动等特殊场景，需要立即人工介入
+    examples:
+      - 马上要开会但电脑坏了
+      - 领导的电脑有问题
+      - 紧急情况需要人工支持
+      - 大屏幕坏了演示要开始了
+    greeting: 您的情况比较紧急，正在为您转接人工运维支持，请稍候……
+    enabled: true

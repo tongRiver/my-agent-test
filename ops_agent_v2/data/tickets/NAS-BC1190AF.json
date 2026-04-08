@@ -1,0 +1,21 @@
+{
+  "ticket_id": "NAS-BC1190AF",
+  "ticket_type": "nas_permission",
+  "status": "pending",
+  "created_at": "2026-04-08T17:56:48.903841",
+  "updated_at": "2026-04-08T17:56:48.903841",
+  "submitter": {
+    "user_id": "emp001",
+    "user_name": "张三"
+  },
+  "assignee": {
+    "role": "网盘管理员",
+    "contact": "nas-admin@company.com"
+  },
+  "details": {
+    "nas_ip": "192.168.10.5",
+    "nas_directory": "研发部/后端组"
+  },
+  "resolution": null,
+  "feishu_notification_sent": true
+}

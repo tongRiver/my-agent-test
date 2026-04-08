@@ -1,0 +1,21 @@
+{
+  "ticket_id": "NAS-4A953245",
+  "ticket_type": "nas_permission",
+  "status": "pending",
+  "created_at": "2026-04-08T21:54:31.010099",
+  "updated_at": "2026-04-08T21:54:31.010099",
+  "submitter": {
+    "user_id": "emp100",
+    "user_name": "pym"
+  },
+  "assignee": {
+    "role": "网盘管理员",
+    "contact": "nas-admin@company.com"
+  },
+  "details": {
+    "nas_ip": "192.200.10.1",
+    "nas_directory": "项目部/开发组/测试01"
+  },
+  "resolution": null,
+  "feishu_notification_sent": true
+}

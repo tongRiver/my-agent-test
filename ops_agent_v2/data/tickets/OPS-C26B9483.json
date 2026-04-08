@@ -1,0 +1,20 @@
+{
+  "ticket_id": "OPS-C26B9483",
+  "ticket_type": "bsod_issue",
+  "status": "pending",
+  "created_at": "2026-04-08T21:29:14.920885",
+  "updated_at": "2026-04-08T21:29:14.920885",
+  "submitter": {
+    "user_id": "emp007",
+    "user_name": "陈七"
+  },
+  "assignee": {
+    "role": "运维负责人",
+    "contact": "bsod_issue-admin@company.com"
+  },
+  "details": {
+    "problem_description": "反复出现蓝屏，错误代码是 MEMORY_MANAGEMENT，已经出现三次了"
+  },
+  "resolution": null,
+  "feishu_notification_sent": true
+}

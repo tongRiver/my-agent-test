@@ -1,0 +1,49 @@
+{
+  "session_id": "0dfa0c93-77ae-4d03-bdbb-2f3a63475ad9",
+  "user_id": "emp100",
+  "user_name": "pym",
+  "intent": "nas_permission",
+  "status": "completed",
+  "created_at": "2026-04-08T21:53:05.943072",
+  "updated_at": "2026-04-08T21:54:48.877521",
+  "messages": [
+    {
+      "role": "human",
+      "content": "帮我开通网盘好吗？qwq",
+      "timestamp": "2026-04-08T21:53:27.853463"
+    },
+    {
+      "role": "assistant",
+      "content": "好的，我来帮您处理网盘权限申请。请问您需要开通哪个 IP 地址的网盘权限？（如 192.168.1.10）",
+      "timestamp": "2026-04-08T21:53:27.853463"
+    },
+    {
+      "role": "human",
+      "content": "开通192.200.10.1，目录是 项目部/开发组/测试01",
+      "timestamp": "2026-04-08T21:54:31.011099"
+    },
+    {
+      "role": "tool",
+      "content": "工单 NAS-4A953245 已提交给网盘管理员。请留意飞书消息，管理员会通过飞书推送您的账号和密码。",
+      "timestamp": "2026-04-08T21:54:31.011099",
+      "tool_name": "create_nas_permission_ticket",
+      "tool_result": "ticket_id=NAS-4A953245"
+    },
+    {
+      "role": "assistant",
+      "content": "您的工单 NAS-4A953245 已提交成功，网盘管理员已收到通知。记得留意飞书消息推送，查收账号密码哦。",
+      "timestamp": "2026-04-08T21:54:48.877521"
+    }
+  ],
+  "collected_fields": {
+    "nas_ip": "192.200.10.1",
+    "nas_directory": "项目部/开发组/测试01"
+  },
+  "ticket_id": "NAS-4A953245",
+  "intent_phase_messages": [
+    {
+      "role": "user",
+      "content": "帮我开通网盘好吗？qwq"
+    }
+  ]
+}
