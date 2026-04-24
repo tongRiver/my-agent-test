@@ -1,0 +1,48 @@
+{
+  "session_id": "047c9ed5-16ac-4eb2-88b8-7354d932575e",
+  "user_id": "emp100",
+  "user_name": "pym",
+  "intent": "access_control",
+  "status": "completed",
+  "created_at": "2026-04-13T19:52:45.465938",
+  "updated_at": "2026-04-13T19:56:49.344190",
+  "messages": [
+    {
+      "role": "human",
+      "content": "我的门禁有问题",
+      "timestamp": "2026-04-13T19:53:41.594684"
+    },
+    {
+      "role": "assistant",
+      "content": "好的，我来帮您处理门禁问题。请描述一下您遇到的具体情况，比如哪个区域的门禁、出现了什么现象？",
+      "timestamp": "2026-04-13T19:53:41.594684"
+    },
+    {
+      "role": "human",
+      "content": "T1-28F门口的门禁进不去了，之前就老是识别不了我的人脸",
+      "timestamp": "2026-04-13T19:56:22.945878"
+    },
+    {
+      "role": "tool",
+      "content": "工单 ACC-B502B42A 已提交给门禁系统管理员。请留意飞书消息，管理员会通过飞书推送处理结果。",
+      "timestamp": "2026-04-13T19:56:22.945878",
+      "tool_name": "create_access_control_ticket",
+      "tool_result": "ticket_id=ACC-B502B42A"
+    },
+    {
+      "role": "assistant",
+      "content": "您的工单 ACC-B502B42A 已提交成功，门禁管理员已收到通知啦。后续处理结果会通过飞书推送给您，记得留意一下哦！",
+      "timestamp": "2026-04-13T19:56:49.344190"
+    }
+  ],
+  "collected_fields": {
+    "problem_description": "T1-28F门口的门禁进不去了，之前就老是识别不了我的人脸"
+  },
+  "ticket_id": "ACC-B502B42A",
+  "intent_phase_messages": [
+    {
+      "role": "user",
+      "content": "我的门禁有问题"
+    }
+  ]
+}

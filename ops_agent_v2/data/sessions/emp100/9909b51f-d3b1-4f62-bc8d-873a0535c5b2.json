@@ -1,0 +1,29 @@
+{
+  "session_id": "9909b51f-d3b1-4f62-bc8d-873a0535c5b2",
+  "user_id": "emp100",
+  "user_name": "pym",
+  "intent": "nas_permission",
+  "status": "active",
+  "created_at": "2026-04-14T20:30:09.029216",
+  "updated_at": "2026-04-14T20:30:29.034320",
+  "messages": [
+    {
+      "role": "human",
+      "content": "帮我开网盘",
+      "timestamp": "2026-04-14T20:30:29.034320"
+    },
+    {
+      "role": "assistant",
+      "content": "好的，我来帮您处理网盘权限申请。请问您需要开通哪个 IP 地址的网盘权限？（如 192.168.1.10）",
+      "timestamp": "2026-04-14T20:30:29.034320"
+    }
+  ],
+  "collected_fields": {},
+  "ticket_id": null,
+  "intent_phase_messages": [
+    {
+      "role": "user",
+      "content": "帮我开网盘"
+    }
+  ]
+}

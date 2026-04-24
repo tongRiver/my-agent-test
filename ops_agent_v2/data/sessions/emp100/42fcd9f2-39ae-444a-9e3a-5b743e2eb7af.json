@@ -1,0 +1,12 @@
+{
+  "session_id": "42fcd9f2-39ae-444a-9e3a-5b743e2eb7af",
+  "user_id": "emp100",
+  "user_name": "pym",
+  "intent": null,
+  "status": "active",
+  "created_at": "2026-04-13T20:40:42.644669",
+  "updated_at": "2026-04-13T20:40:42.644669",
+  "messages": [],
+  "collected_fields": {},
+  "ticket_id": null
+}

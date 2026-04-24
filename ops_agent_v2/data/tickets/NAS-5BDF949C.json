@@ -1,0 +1,21 @@
+{
+  "ticket_id": "NAS-5BDF949C",
+  "ticket_type": "nas_permission",
+  "status": "pending",
+  "created_at": "2026-04-14T20:14:49.288460",
+  "updated_at": "2026-04-14T20:14:49.288460",
+  "submitter": {
+    "user_id": "emp100",
+    "user_name": "pym"
+  },
+  "assignee": {
+    "role": "网盘管理员",
+    "contact": "nas-admin@company.com"
+  },
+  "details": {
+    "nas_ip": "192.168.1.10",
+    "nas_directory": "开发部/开发一组/素材目录/10011"
+  },
+  "resolution": null,
+  "feishu_notification_sent": true
+}

@@ -1,0 +1,20 @@
+{
+  "ticket_id": "ACC-B502B42A",
+  "ticket_type": "access_control",
+  "status": "pending",
+  "created_at": "2026-04-13T19:56:22.944761",
+  "updated_at": "2026-04-13T19:56:22.944761",
+  "submitter": {
+    "user_id": "emp100",
+    "user_name": "pym"
+  },
+  "assignee": {
+    "role": "门禁系统管理员",
+    "contact": "access-admin@company.com"
+  },
+  "details": {
+    "problem_description": "T1-28F门口的门禁进不去了，之前就老是识别不了我的人脸"
+  },
+  "resolution": null,
+  "feishu_notification_sent": true
+}

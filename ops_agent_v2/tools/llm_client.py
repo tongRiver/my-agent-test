@@ -26,6 +26,7 @@ from ops_agent_v2.config import (
     WORKER_BASE_URL,
     WORKER_MODEL,
 )
+from ops_agent_v2.logger.logger import INFO, DEBUG
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -61,6 +62,7 @@ class LLMClient:
         发起 chat completion，返回文本回复。
         model 参数为 None 时使用 default_model。
         """
+        DEBUG(messages)
         resp = self._client.chat.completions.create(
             model=model or self.default_model,
             messages=messages,  # type: ignore[arg-type]
@@ -68,7 +70,9 @@ class LLMClient:
             max_tokens=max_tokens,
             **kwargs,
         )
-        return resp.choices[0].message.content or ""
+        res_con = resp.choices[0].message.content
+        DEBUG(res_con)
+        return res_con or ""
 
     def extract_fields(
         self,
@@ -89,6 +93,7 @@ class LLMClient:
             "3. 所有字段名使用英文，值使用原文。\n\n"
             f"需要提取的字段：\n{fields_prompt}"
         )
+        DEBUG("PROMPT: \n{}\n\n{}".format(system_prompt, conversation_text))
         raw = self.chat(
             messages=[
                 {"role": "system", "content": system_prompt},
@@ -96,6 +101,7 @@ class LLMClient:
             ],
             temperature=0.0,
         )
+        DEBUG("RAW: \n{}\n".format(raw))
         try:
             cleaned = raw.strip()
             if cleaned.startswith("```"):
